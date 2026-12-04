@@ -67,16 +67,16 @@ function validate_full_name(string $name): ?string
 }
 
 /**
- * Коди мобільних операторів України (без нуля): Київстар, Vodafone, lifecell, 3Mob,
- * PEOPLEnet, Інтертелеком. Міські коди (44 тощо) не приймаємо. Та сама константа є в JS.
+ * Коди мобільних операторів України (без нуля), список затвердив користувач 2026-12-04.
+ * Міські коди (44 тощо) і 89 не приймаємо. Та сама константа є в JS (frontend/src/lib/phone.js).
  */
 const PHONE_OPERATOR_CODES = [
-    '67', '68', '77', '96', '97', '98',   // Київстар
-    '50', '66', '75', '95', '99',         // Vodafone
-    '63', '73', '93',                     // lifecell
-    '91',                                 // 3Mob
-    '92',                                 // PEOPLEnet
-    '89', '94',                           // Інтертелеком
+    '67', '68', '77', '96', '97', '98', '39', // Київстар (39 — історичний)
+    '50', '66', '75', '95', '99',             // Vodafone
+    '63', '73', '93',                         // lifecell
+    '91',                                     // ТриМоб / U Mobile
+    '94',                                     // Інтертелеком
+    '92',                                     // PEOPLEnet
 ];
 
 /**
@@ -102,14 +102,16 @@ function phone_check(string $phone): array
         return [$format, null];
     }
 
-    // Префікс необовʼязковий: +380, 380 або 0. Плюс без 380 — не український номер.
-    if (str_starts_with($stripped, '+')) {
-        if (!str_starts_with($stripped, '+380')) {
-            return [$format, null];
-        }
-        $subscriber = substr($stripped, 4);
-    } elseif (str_starts_with($stripped, '380')) {
-        $subscriber = substr($stripped, 3);
+    // Плюс без 380 — не український номер.
+    if (str_starts_with($stripped, '+') && !str_starts_with($stripped, '+380')) {
+        return [$format, null];
+    }
+
+    // Префікс необовʼязковий: +380, 380 або 0.
+    // Після +380/380 ще й відкидаємо один зайвий 0 — без JS люди дописують його після маски
+    // «+380 ». Це однозначно, бо жоден код оператора не починається з 0.
+    if (preg_match('/^\+?380/', $stripped) === 1) {
+        $subscriber = (string) preg_replace('/^\+?3800?/', '', $stripped);
     } elseif (str_starts_with($stripped, '0')) {
         $subscriber = substr($stripped, 1);
     } else {
