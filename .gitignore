@@ -10,3 +10,6 @@ design/stitch_coffee_shop.zip
 .claude/settings.local.json
 *.log
 .env
+
+# Журнали координації сесій Claude (локальні)
+.claude/context/
