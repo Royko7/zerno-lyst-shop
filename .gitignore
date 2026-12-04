@@ -1,0 +1,12 @@
+# Залежності й збірка
+node_modules/
+frontend/dist/
+
+# Оригінальний архів Stitch: його вміст уже розкладено в design/html і design/screens
+design/stitch_coffee_shop.zip
+
+# Локальне
+.DS_Store
+.claude/settings.local.json
+*.log
+.env

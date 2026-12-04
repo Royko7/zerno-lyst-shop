@@ -1,0 +1,219 @@
+<!DOCTYPE html><html lang="uk"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Зерно &amp; Лист — Кошик (порожній)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#F7F1E8',
+        'on-background': '#2B1D14',
+        'surface': '#FFFFFF',
+        'on-surface': '#2B1D14',
+        'on-surface-muted': '#7A6A5D',
+        'surface-container': '#F7F1E8',
+        'surface-dark': '#2B1D14',
+        'on-surface-dark': '#F7F1E8',
+        'primary': '#B8692E',
+        'on-primary': '#131313',
+        'primary-hover': '#924B11',
+        'secondary': '#5C7A4A',
+        'on-secondary': '#FFFFFF',
+        'error': '#C0392B',
+        'on-error': '#FFFFFF',
+        'outline': '#E6DCCF',
+        'outline-strong': '#7A6A5D',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'section-lg': '80px',
+        'page-margin': '80px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '64px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Playfair+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Global Sticky Header -->
+    <header class="sticky top-0 z-30 bg-surface border-b border-outline">
+      <div class="max-w-7xl mx-auto px-gutter-md md:px-gutter-xl lg:px-page-margin h-20 flex items-center justify-between gap-gutter-lg">
+        <!-- Logo -->
+        <a href="../home/Home.html" class="inline-flex items-center gap-gutter-sm text-on-surface hover:opacity-85 transition-opacity duration-state-change">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true" class="shrink-0">
+            <ellipse cx="11" cy="15" rx="6" ry="9" transform="rotate(-22 11 15)" stroke="#B8692E" stroke-width="1.8"></ellipse>
+            <path d="M9 8.5C11.5 12 10.5 17 13 21.5" stroke="#B8692E" stroke-width="1.6" stroke-linecap="round"></path>
+            <path d="M16 14C16 9.5 19.5 6 24 6C24 10.5 20.5 14 16 14Z" stroke="#5C7A4A" stroke-width="1.8" stroke-linejoin="round"></path>
+            <path d="M16 14L20.5 9.5" stroke="#5C7A4A" stroke-width="1.5" stroke-linecap="round"></path>
+          </svg>
+          <span class="font-headline text-title-lg text-on-surface tracking-tight" data-design-text-token="title-lg">Зерно &amp; Лист</span>
+        </a>
+
+        <!-- Center Navigation -->
+        <nav aria-label="Головна навігація" class="hidden md:flex items-center gap-gutter-xl">
+          <a href="../home/Home.html" class="font-label text-label-lg text-on-surface-muted hover:text-on-surface py-1 transition-colors duration-state-change" data-design-text-token="label-lg">Головна</a>
+          <a href="../catalog/Catalog.html" class="font-label text-label-lg text-on-surface-muted hover:text-on-surface py-1 transition-colors duration-state-change" data-design-text-token="label-lg">Каталог</a>
+          <a href="#contacts" class="font-label text-label-lg text-on-surface-muted hover:text-on-surface py-1 transition-colors duration-state-change" data-design-text-token="label-lg">Контакти</a>
+        </nav>
+
+        <!-- Right Cart Button -->
+        <div class="flex items-center gap-gutter-md">
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Кошик порожній" class="relative inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface text-on-surface border border-primary transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">shopping_bag</span>
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" aria-hidden="true" class="absolute -top-1 -right-1 inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-primary text-on-primary font-label text-label-sm tabular-nums">
+              <span data-design-text-token="label-sm">0</span>
+            </span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 flex flex-col">
+      <section class="max-w-7xl mx-auto w-full px-gutter-md md:px-gutter-xl lg:px-page-margin pt-gutter-xl pb-section lg:pb-section-lg flex-1 flex flex-col">
+        <nav aria-label="Хлібні крихти" class="mb-gutter-sm">
+          <ol class="flex items-center gap-gutter-xs font-body text-body-sm text-on-surface-muted">
+            <li><a href="../home/Home.html" class="hover:text-on-surface transition-colors duration-state-change" data-design-text-token="body-sm">Головна</a></li>
+            <li aria-hidden="true" data-design-text-token="body-sm">/</li>
+            <li aria-current="page" class="text-on-surface" data-design-text-token="body-sm">Кошик</li>
+          </ol>
+        </nav>
+
+        <div class="flex-1 flex items-center justify-center py-section">
+          <div class="bg-surface rounded-lg border border-outline shadow-sm p-gutter-xl md:p-12 max-w-md w-full flex flex-col items-center text-center gap-gutter-lg">
+            <div class="w-44 h-44 rounded-lg overflow-hidden border border-outline bg-background">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCeJ1Sy6HcIRkYlW9xMaV7pYUXv1-70Q21VFYMCXzf8P_uyGYp2CAYFpJHspOInelsH0cg28xho4aRmHCY0IBeNfNjJMqLI6OdwZ5bAzevBP-SJkMjkY7m5wkFFI3NozsA_Wr9ojSh2891rObxqNTWzfdpI4sheGtk_By2NDUMOY6wZGv3n6EFbVqyAgvrHWTyHVGSwwX0Qm8a85JC4cmC58xG74R3eYJMVlCWen9ayQ7dzFDBvnRArysxNp8Aa-Cc" alt="Порожня керамічна чашка" class="w-full h-full object-cover">
+            </div>
+
+            <div class="flex flex-col gap-gutter-sm">
+              <h1 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">
+                Ваш кошик порожній
+              </h1>
+              <p class="font-body text-body-md text-on-surface-muted text-pretty" data-design-text-token="body-md">
+                Оберіть свіжообсмажену каву або відбірний чай у нашому каталозі.
+              </p>
+            </div>
+
+            <a href="../catalog/Catalog.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center px-gutter-xl py-3.5 rounded-md bg-primary text-on-primary font-label text-label-lg hover:bg-primary-hover transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+              <span data-design-text-token="label-lg">До каталогу</span>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Global Footer -->
+    <footer id="contacts" class="bg-surface-dark text-on-surface-dark">
+      <div class="max-w-7xl mx-auto px-gutter-md md:px-gutter-xl lg:px-page-margin pt-section pb-gutter-xl">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-xl pb-gutter-xl border-b border-on-surface-muted/30">
+          <!-- Brand & one-line description -->
+          <div class="flex flex-col gap-gutter-md">
+            <div class="inline-flex items-center gap-gutter-sm">
+              <svg width="24" height="24" viewBox="0 0 28 28" fill="none" aria-hidden="true" class="shrink-0">
+                <ellipse cx="11" cy="15" rx="6" ry="9" transform="rotate(-22 11 15)" stroke="#B8692E" stroke-width="1.8"></ellipse>
+                <path d="M9 8.5C11.5 12 10.5 17 13 21.5" stroke="#B8692E" stroke-width="1.6" stroke-linecap="round"></path>
+                <path d="M16 14C16 9.5 19.5 6 24 6C24 10.5 20.5 14 16 14Z" stroke="#5C7A4A" stroke-width="1.8" stroke-linejoin="round"></path>
+                <path d="M16 14L20.5 9.5" stroke="#5C7A4A" stroke-width="1.5" stroke-linecap="round"></path>
+              </svg>
+              <span class="font-headline text-title-lg text-on-surface-dark" data-design-text-token="title-lg">Зерно &amp; Лист</span>
+            </div>
+            <p class="font-body text-body-sm text-on-surface-dark/80" data-design-text-token="body-sm">
+              Свіжообсмажена спешелті кава та відбірний чай у Києві.
+            </p>
+          </div>
+
+          <!-- Навігація -->
+          <div class="flex flex-col gap-gutter-sm">
+            <h3 class="font-title text-title-md text-on-surface-dark mb-gutter-xs" data-design-text-token="title-md">Навігація</h3>
+            <ul class="flex flex-col gap-gutter-sm font-body text-body-sm text-on-surface-dark/80">
+              <li><a href="../home/Home.html" class="hover:text-on-surface-dark transition-colors duration-state-change" data-design-text-token="body-sm">Головна</a></li>
+              <li><a href="../catalog/Catalog.html" class="hover:text-on-surface-dark transition-colors duration-state-change" data-design-text-token="body-sm">Каталог</a></li>
+              <li><a href="#contacts" class="hover:text-on-surface-dark transition-colors duration-state-change" data-design-text-token="body-sm">Кошик</a></li>
+              <li><a href="#contacts" class="hover:text-on-surface-dark transition-colors duration-state-change" data-design-text-token="body-sm">Контакти</a></li>
+            </ul>
+          </div>
+
+          <!-- Контакти -->
+          <div class="flex flex-col gap-gutter-sm">
+            <h3 class="font-title text-title-md text-on-surface-dark mb-gutter-xs" data-design-text-token="title-md">Контакти</h3>
+            <ul class="flex flex-col gap-gutter-sm font-body text-body-sm text-on-surface-dark/80">
+              <li data-design-text-token="body-sm">вул. Хрещатик, 1, Київ</li>
+              <li><a href="tel:+380671234567" class="hover:text-on-surface-dark transition-colors duration-state-change tabular-nums" data-design-text-token="body-sm">+380 67 123 45 67</a></li>
+              <li><a href="mailto:hello@zerno-lyst.ua" class="hover:text-on-surface-dark transition-colors duration-state-change" data-design-text-token="body-sm">hello@zerno-lyst.ua</a></li>
+            </ul>
+          </div>
+
+          <!-- Графік -->
+          <div class="flex flex-col gap-gutter-sm">
+            <h3 class="font-title text-title-md text-on-surface-dark mb-gutter-xs" data-design-text-token="title-md">Графік</h3>
+            <ul class="flex flex-col gap-gutter-sm font-body text-body-sm text-on-surface-dark/80 tabular-nums">
+              <li data-design-text-token="body-sm">Пн–Пт 9:00–20:00</li>
+              <li data-design-text-token="body-sm">Сб–Нд 10:00–18:00</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="pt-gutter-lg flex items-center justify-between">
+          <p class="font-body text-body-sm text-on-surface-dark/70" data-design-text-token="body-sm">© 2026 Зерно &amp; Лист</p>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+
+</body></html>

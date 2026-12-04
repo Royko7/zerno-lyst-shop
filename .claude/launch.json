@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "php-store",
+      "runtimeExecutable": "bash",
+      "runtimeArgs": ["serve.sh"],
+      "port": 8040
+    }
+  ]
+}

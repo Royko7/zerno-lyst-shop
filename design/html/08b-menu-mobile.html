@@ -1,0 +1,206 @@
+<!DOCTYPE html><html lang="uk"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Зерно &amp; Лист — Мобільне меню</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#F7F1E8',
+        'on-background': '#2B1D14',
+        'surface': '#FFFFFF',
+        'on-surface': '#2B1D14',
+        'on-surface-muted': '#7A6A5D',
+        'surface-container': '#F7F1E8',
+        'surface-dark': '#2B1D14',
+        'on-surface-dark': '#F7F1E8',
+        'primary': '#B8692E',
+        'on-primary': '#131313',
+        'primary-hover': '#924B11',
+        'secondary': '#5C7A4A',
+        'on-secondary': '#FFFFFF',
+        'error': '#C0392B',
+        'on-error': '#FFFFFF',
+        'outline': '#E6DCCF',
+        'outline-strong': '#7A6A5D',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'section-lg': '80px',
+        'page-margin': '80px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '64px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Playfair+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Mobile Sticky Header with Opened Full-Width Burger Dropdown -->
+    <header class="sticky top-0 z-30 bg-surface border-b border-outline shadow-sm">
+      <div class="px-gutter-md h-16 flex items-center justify-between gap-gutter-sm">
+        <a href="../home-mobile/HomeMobile.html" class="inline-flex items-center gap-gutter-xs text-on-surface">
+          <svg width="24" height="24" viewBox="0 0 28 28" fill="none" aria-hidden="true" class="shrink-0">
+            <ellipse cx="11" cy="15" rx="6" ry="9" transform="rotate(-22 11 15)" stroke="#B8692E" stroke-width="1.8"></ellipse>
+            <path d="M9 8.5C11.5 12 10.5 17 13 21.5" stroke="#B8692E" stroke-width="1.6" stroke-linecap="round"></path>
+            <path d="M16 14C16 9.5 19.5 6 24 6C24 10.5 20.5 14 16 14Z" stroke="#5C7A4A" stroke-width="1.8" stroke-linejoin="round"></path>
+            <path d="M16 14L20.5 9.5" stroke="#5C7A4A" stroke-width="1.5" stroke-linecap="round"></path>
+          </svg>
+          <span class="font-headline text-title-md text-on-surface tracking-tight" data-design-text-token="title-md">Зерно &amp; Лист</span>
+        </a>
+
+        <div class="flex items-center gap-gutter-sm">
+          <a href="../cart-mobile/CartMobile.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Кошик, 3 товари" class="relative inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface text-on-surface border border-outline">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">shopping_bag</span>
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" aria-hidden="true" class="absolute -top-1 -right-1 inline-flex items-center justify-center min-w-5 h-5 px-1 rounded-full bg-primary text-on-primary font-label text-label-sm tabular-nums">
+              <span data-design-text-token="label-sm">3</span>
+            </span>
+          </a>
+
+          <button type="button" aria-expanded="true" aria-controls="mobile-menu-open" aria-label="Закрити меню" class="inline-flex items-center justify-center w-10 h-10 rounded-md bg-background text-on-surface border border-primary">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Opened Full-Width Dropdown -->
+      <nav id="mobile-menu-open" aria-label="Мобільна навігація" class="border-t border-outline bg-surface px-gutter-md py-gutter-md flex flex-col gap-gutter-xs">
+        <a href="../home-mobile/HomeMobile.html" aria-current="page" class="py-3 px-gutter-md rounded-md bg-background font-label text-label-lg text-primary-hover flex items-center justify-between" data-design-text-token="label-lg">
+          <span>Головна</span>
+          <span class="w-1.5 h-1.5 rounded-full bg-primary" aria-hidden="true"></span>
+        </a>
+        <a href="../catalog-mobile/CatalogMobile.html" class="py-3 px-gutter-md rounded-md font-label text-label-lg text-on-surface hover:bg-background" data-design-text-token="label-lg">
+          Каталог
+        </a>
+        <a href="#contacts" class="py-3 px-gutter-md rounded-md font-label text-label-lg text-on-surface hover:bg-background" data-design-text-token="label-lg">
+          Контакти
+        </a>
+      </nav>
+    </header>
+
+    <main class="flex-1">
+      <!-- Hero Banner visible below opened dropdown -->
+      <section class="px-gutter-md pt-gutter-lg pb-gutter-xl flex flex-col gap-gutter-lg">
+        <div class="rounded-lg overflow-hidden border border-outline bg-surface shadow-sm aspect-[4/3]">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrD2suYWgTjtbokpG3FaDkekwi9QXo23H0i3VwQuJt3tB74mD5fwX69B7B0weD7az8vytS7S7mkx2rpF7cLSZTrBf02EtWc9k7wVUB4OGHkY6AZjU3BkCiG4xWyQKXCP056xWZFVxVLLvz5ksBgwd_i-zTJYZOi4scKpIV2_vZ6POzvJ0XN8eUObCEXjRLjzu7KaCsXuf_VuwJlrhrYX4RCQ0VyP1pSgsv_vorNzs86SNMReuheiSJpvgA" alt="Свіжообсмажені кавові зерна та керамічна чашка чаю" class="w-full h-full object-cover">
+        </div>
+
+        <div class="flex flex-col items-start gap-gutter-md">
+          <h1 class="font-display text-display-lg-mobile text-on-background text-balance" data-design-text-token="display-lg-mobile">
+            Зерно &amp; Лист
+          </h1>
+          <p class="font-body text-body-md text-on-surface-muted text-pretty" data-design-text-token="body-md">
+            Свіжообсмажена кава та чай з усього світу
+          </p>
+          <a href="../catalog-mobile/CatalogMobile.html" class="w-full h-12 inline-flex items-center justify-center px-gutter-lg rounded-md bg-primary text-on-primary font-label text-label-lg">
+            <span data-design-text-token="label-lg">До каталогу</span>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <!-- Mobile Stacked Footer -->
+    <footer id="contacts" class="bg-surface-dark text-on-surface-dark px-gutter-md py-gutter-xl">
+      <div class="flex flex-col gap-gutter-lg pb-gutter-lg border-b border-on-surface-muted/30">
+        <div class="flex flex-col gap-gutter-xs">
+          <div class="inline-flex items-center gap-gutter-xs">
+            <svg width="22" height="22" viewBox="0 0 28 28" fill="none" aria-hidden="true" class="shrink-0">
+              <ellipse cx="11" cy="15" rx="6" ry="9" transform="rotate(-22 11 15)" stroke="#B8692E" stroke-width="1.8"></ellipse>
+              <path d="M9 8.5C11.5 12 10.5 17 13 21.5" stroke="#B8692E" stroke-width="1.6" stroke-linecap="round"></path>
+              <path d="M16 14C16 9.5 19.5 6 24 6C24 10.5 20.5 14 16 14Z" stroke="#5C7A4A" stroke-width="1.8" stroke-linejoin="round"></path>
+              <path d="M16 14L20.5 9.5" stroke="#5C7A4A" stroke-width="1.5" stroke-linecap="round"></path>
+            </svg>
+            <span class="font-headline text-title-md text-on-surface-dark" data-design-text-token="title-md">Зерно &amp; Лист</span>
+          </div>
+          <p class="font-body text-body-sm text-on-surface-dark/80" data-design-text-token="body-sm">Свіжообсмажена спешелті кава та відбірний чай у Києві.</p>
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <h3 class="font-title text-title-md text-on-surface-dark" data-design-text-token="title-md">Навігація</h3>
+          <ul class="flex flex-col gap-1.5 font-body text-body-sm text-on-surface-dark/80">
+            <li><a href="../home-mobile/HomeMobile.html" data-design-text-token="body-sm">Головна</a></li>
+            <li><a href="../catalog-mobile/CatalogMobile.html" data-design-text-token="body-sm">Каталог</a></li>
+            <li><a href="../cart-mobile/CartMobile.html" data-design-text-token="body-sm">Кошик</a></li>
+            <li><a href="#contacts" data-design-text-token="body-sm">Контакти</a></li>
+          </ul>
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <h3 class="font-title text-title-md text-on-surface-dark" data-design-text-token="title-md">Контакти</h3>
+          <ul class="flex flex-col gap-1.5 font-body text-body-sm text-on-surface-dark/80">
+            <li data-design-text-token="body-sm">вул. Хрещатик, 1, Київ</li>
+            <li class="tabular-nums" data-design-text-token="body-sm">+380 67 123 45 67</li>
+            <li data-design-text-token="body-sm">hello@zerno-lyst.ua</li>
+          </ul>
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <h3 class="font-title text-title-md text-on-surface-dark" data-design-text-token="title-md">Графік</h3>
+          <ul class="flex flex-col gap-1.5 font-body text-body-sm text-on-surface-dark/80 tabular-nums">
+            <li data-design-text-token="body-sm">Пн–Пт 9:00–20:00</li>
+            <li data-design-text-token="body-sm">Сб–Нд 10:00–18:00</li>
+          </ul>
+        </div>
+      </div>
+
+      <p class="pt-gutter-md font-body text-body-sm text-on-surface-dark/70" data-design-text-token="body-sm">© 2026 Зерно &amp; Лист</p>
+    </footer>
+
+  </div>
+
+
+</body></html>

@@ -1,0 +1,328 @@
+<!DOCTYPE html><html lang="uk"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Зерно &amp; Лист — Оформлення (помилки валідації)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#F7F1E8',
+        'on-background': '#2B1D14',
+        'surface': '#FFFFFF',
+        'on-surface': '#2B1D14',
+        'on-surface-muted': '#7A6A5D',
+        'surface-container': '#F7F1E8',
+        'surface-dark': '#2B1D14',
+        'on-surface-dark': '#F7F1E8',
+        'primary': '#B8692E',
+        'on-primary': '#131313',
+        'primary-hover': '#924B11',
+        'secondary': '#5C7A4A',
+        'on-secondary': '#FFFFFF',
+        'error': '#C0392B',
+        'on-error': '#FFFFFF',
+        'outline': '#E6DCCF',
+        'outline-strong': '#7A6A5D',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'section-lg': '80px',
+        'page-margin': '80px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '64px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Playfair+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Global Sticky Header -->
+    <header class="sticky top-0 z-30 bg-surface border-b border-outline">
+      <div class="max-w-7xl mx-auto px-gutter-md md:px-gutter-xl lg:px-page-margin h-20 flex items-center justify-between gap-gutter-lg">
+        <!-- Logo -->
+        <a href="../home/Home.html" class="inline-flex items-center gap-gutter-sm text-on-surface hover:opacity-85 transition-opacity duration-state-change">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true" class="shrink-0">
+            <ellipse cx="11" cy="15" rx="6" ry="9" transform="rotate(-22 11 15)" stroke="#B8692E" stroke-width="1.8"></ellipse>
+            <path d="M9 8.5C11.5 12 10.5 17 13 21.5" stroke="#B8692E" stroke-width="1.6" stroke-linecap="round"></path>
+            <path d="M16 14C16 9.5 19.5 6 24 6C24 10.5 20.5 14 16 14Z" stroke="#5C7A4A" stroke-width="1.8" stroke-linejoin="round"></path>
+            <path d="M16 14L20.5 9.5" stroke="#5C7A4A" stroke-width="1.5" stroke-linecap="round"></path>
+          </svg>
+          <span class="font-headline text-title-lg text-on-surface tracking-tight" data-design-text-token="title-lg">Зерно &amp; Лист</span>
+        </a>
+
+        <!-- Center Navigation -->
+        <nav aria-label="Головна навігація" class="hidden md:flex items-center gap-gutter-xl">
+          <a href="../home/Home.html" class="font-label text-label-lg text-on-surface-muted hover:text-on-surface py-1 transition-colors duration-state-change" data-design-text-token="label-lg">Головна</a>
+          <a href="../catalog/Catalog.html" class="font-label text-label-lg text-on-surface-muted hover:text-on-surface py-1 transition-colors duration-state-change" data-design-text-token="label-lg">Каталог</a>
+          <a href="#contacts" class="font-label text-label-lg text-on-surface-muted hover:text-on-surface py-1 transition-colors duration-state-change" data-design-text-token="label-lg">Контакти</a>
+        </nav>
+
+        <!-- Right Cart Button -->
+        <div class="flex items-center gap-gutter-md">
+          <a href="../cart/Cart.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Кошик, 5 товарів" class="relative inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface text-on-surface border border-outline hover:border-outline-strong transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">shopping_bag</span>
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" aria-hidden="true" class="absolute -top-1 -right-1 inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-primary text-on-primary font-label text-label-sm tabular-nums">
+              <span data-design-text-token="label-sm">5</span>
+            </span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <section class="max-w-7xl mx-auto px-gutter-md md:px-gutter-xl lg:px-page-margin pt-gutter-xl pb-section lg:pb-section-lg">
+        <nav aria-label="Хлібні крихти" class="mb-gutter-sm">
+          <ol class="flex flex-wrap items-center gap-gutter-xs font-body text-body-sm text-on-surface-muted">
+            <li><a href="../home/Home.html" class="hover:text-on-surface transition-colors duration-state-change" data-design-text-token="body-sm">Головна</a></li>
+            <li aria-hidden="true" data-design-text-token="body-sm">/</li>
+            <li><a href="../cart/Cart.html" class="hover:text-on-surface transition-colors duration-state-change" data-design-text-token="body-sm">Кошик</a></li>
+            <li aria-hidden="true" data-design-text-token="body-sm">/</li>
+            <li aria-current="page" class="text-on-surface" data-design-text-token="body-sm">Оформлення замовлення</li>
+          </ol>
+        </nav>
+
+        <h1 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-background mb-gutter-xl" data-design-text-token="headline-lg">
+          Оформлення замовлення
+        </h1>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+          <!-- Left Column: Checkout Form with Validation Errors -->
+          <div class="lg:col-span-7">
+            <form class="bg-surface rounded-lg border border-outline p-gutter-lg md:p-gutter-xl shadow-sm flex flex-col gap-gutter-lg" novalidate>
+              <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">
+                Контактні дані та доставка
+              </h2>
+
+              <!-- Red Alert Banner -->
+              <div role="alert" class="flex items-center gap-gutter-sm px-gutter-md py-3 rounded-md bg-error/10 border border-error text-error">
+                <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">error</span>
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Перевірте поля, позначені червоним</span>
+              </div>
+
+              <div class="flex flex-col gap-gutter-md">
+                <!-- Імʼя та прізвище * (Error: empty) -->
+                <div class="flex flex-col gap-gutter-xs">
+                  <label for="full-name-err" class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">
+                    Імʼя та прізвище *
+                  </label>
+                  <input id="full-name-err" name="fullName" type="text" required aria-invalid="true" aria-describedby="full-name-err-msg" value placeholder="Олена Коваленко" class="w-full h-12 px-gutter-md rounded-md bg-surface border-2 border-error text-on-surface placeholder:text-on-surface-muted/70 font-body text-body-md focus:border-error focus:ring-1 focus:ring-error">
+                  <p id="full-name-err-msg" class="font-body text-body-sm text-error" data-design-text-token="body-sm">
+                    Вкажіть імʼя та прізвище
+                  </p>
+                </div>
+
+                <!-- Телефон * & Email * (Both Error) -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md items-start">
+                  <div class="flex flex-col gap-gutter-xs">
+                    <label for="phone-err" class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">
+                      Телефон *
+                    </label>
+                    <input id="phone-err" name="phone" type="tel" required aria-invalid="true" aria-describedby="phone-err-msg" value="067 123" placeholder="+380 67 123 45 67" class="w-full h-12 px-gutter-md rounded-md bg-surface border-2 border-error text-on-surface font-body text-body-md tabular-nums focus:border-error focus:ring-1 focus:ring-error">
+                    <p id="phone-err-msg" class="font-body text-body-sm text-error" data-design-text-token="body-sm">
+                      Невірний формат телефону. Приклад: +380 67 123 45 67
+                    </p>
+                  </div>
+
+                  <div class="flex flex-col gap-gutter-xs">
+                    <label for="email-err" class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">
+                      Email *
+                    </label>
+                    <input id="email-err" name="email" type="email" required aria-invalid="true" aria-describedby="email-err-msg" value="olena@" placeholder="name@example.com" class="w-full h-12 px-gutter-md rounded-md bg-surface border-2 border-error text-on-surface font-body text-body-md focus:border-error focus:ring-1 focus:ring-error">
+                    <p id="email-err-msg" class="font-body text-body-sm text-error" data-design-text-token="body-sm">
+                      Невірний формат email
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Адреса доставки * (Valid: green border) -->
+                <div class="flex flex-col gap-gutter-xs">
+                  <label for="address-valid" class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">
+                    Адреса доставки *
+                  </label>
+                  <div class="relative">
+                    <input id="address-valid" name="address" type="text" required value="Київ, відділення Нової пошти №12" placeholder="Місто, відділення Нової пошти або адреса" class="w-full h-12 pl-gutter-md pr-11 rounded-md bg-surface border-2 border-secondary text-on-surface font-body text-body-md focus:border-secondary focus:ring-1 focus:ring-secondary">
+                    <span class="material-symbols-outlined text-[20px] text-secondary absolute right-3 top-1/2 -translate-y-1/2" aria-hidden="true">check_circle</span>
+                  </div>
+                </div>
+
+                <!-- Коментар до замовлення -->
+                <div class="flex flex-col gap-gutter-xs">
+                  <label for="comment-err" class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">
+                    Коментар до замовлення
+                  </label>
+                  <textarea id="comment-err" name="comment" rows="3" placeholder="Помел під пуровер або побажання щодо доставки" class="w-full p-gutter-md rounded-md bg-surface border border-outline text-on-surface placeholder:text-on-surface-muted/70 font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary"></textarea>
+                </div>
+              </div>
+
+              <!-- Payment Note -->
+              <div class="flex items-center gap-gutter-sm px-gutter-md py-3 rounded-md bg-background border border-outline text-on-surface">
+                <span class="material-symbols-outlined text-[20px] text-secondary shrink-0" aria-hidden="true">payments</span>
+                <span class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">Оплата при отриманні</span>
+              </div>
+
+              <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full h-12 inline-flex items-center justify-center px-gutter-lg rounded-md bg-primary text-on-primary font-label text-label-lg hover:bg-primary-hover transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+                <span data-design-text-token="label-lg">Підтвердити замовлення</span>
+              </button>
+            </form>
+          </div>
+
+          <!-- Right Column: Compact Order Summary -->
+          <aside class="lg:col-span-5 lg:sticky lg:top-28">
+            <div class="bg-surface rounded-lg border border-outline p-gutter-lg md:p-gutter-xl shadow-sm flex flex-col gap-gutter-md">
+              <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">
+                Ваше замовлення
+              </h2>
+
+              <ul class="flex flex-col gap-gutter-sm divide-y divide-outline">
+                <li class="pt-gutter-xs flex items-baseline justify-between gap-gutter-md font-body text-body-md">
+                  <span class="text-on-surface" data-design-text-token="body-md">Ефіопія Іргачеффе × 2</span>
+                  <span class="text-on-surface tabular-nums shrink-0" data-design-text-token="body-md">640 ₴</span>
+                </li>
+                <li class="pt-gutter-sm flex items-baseline justify-between gap-gutter-md font-body text-body-md">
+                  <span class="text-on-surface" data-design-text-token="body-md">Колумбія Супремо × 1</span>
+                  <span class="text-on-surface tabular-nums shrink-0" data-design-text-token="body-md">290 ₴</span>
+                </li>
+                <li class="pt-gutter-sm flex items-baseline justify-between gap-gutter-md font-body text-body-md">
+                  <span class="text-on-surface" data-design-text-token="body-md">Сенча Японія × 2</span>
+                  <span class="text-on-surface tabular-nums shrink-0" data-design-text-token="body-md">520 ₴</span>
+                </li>
+              </ul>
+
+              <div class="border-t border-outline pt-gutter-md flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between font-body text-body-sm text-on-surface-muted">
+                  <span data-design-text-token="body-sm">Товарів:</span>
+                  <span class="text-on-surface tabular-nums" data-design-text-token="body-sm">5 шт.</span>
+                </div>
+                <div class="flex items-center justify-between font-body text-body-sm text-on-surface-muted">
+                  <span data-design-text-token="body-sm">Доставка:</span>
+                  <span class="font-label text-label-lg text-secondary" data-design-text-token="label-lg">безкоштовно</span>
+                </div>
+              </div>
+
+              <div class="border-t border-outline pt-gutter-md flex items-baseline justify-between">
+                <span class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Разом:</span>
+                <span class="font-headline text-headline-md text-on-surface tabular-nums" data-design-text-token="headline-md">1 450 ₴</span>
+              </div>
+            </div>
+          </aside>
+
+        </div>
+      </section>
+    </main>
+
+    <!-- Global Footer -->
+    <footer id="contacts" class="bg-surface-dark text-on-surface-dark">
+      <div class="max-w-7xl mx-auto px-gutter-md md:px-gutter-xl lg:px-page-margin pt-section pb-gutter-xl">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-xl pb-gutter-xl border-b border-on-surface-muted/30">
+          <!-- Brand & one-line description -->
+          <div class="flex flex-col gap-gutter-md">
+            <div class="inline-flex items-center gap-gutter-sm">
+              <svg width="24" height="24" viewBox="0 0 28 28" fill="none" aria-hidden="true" class="shrink-0">
+                <ellipse cx="11" cy="15" rx="6" ry="9" transform="rotate(-22 11 15)" stroke="#B8692E" stroke-width="1.8"></ellipse>
+                <path d="M9 8.5C11.5 12 10.5 17 13 21.5" stroke="#B8692E" stroke-width="1.6" stroke-linecap="round"></path>
+                <path d="M16 14C16 9.5 19.5 6 24 6C24 10.5 20.5 14 16 14Z" stroke="#5C7A4A" stroke-width="1.8" stroke-linejoin="round"></path>
+                <path d="M16 14L20.5 9.5" stroke="#5C7A4A" stroke-width="1.5" stroke-linecap="round"></path>
+              </svg>
+              <span class="font-headline text-title-lg text-on-surface-dark" data-design-text-token="title-lg">Зерно &amp; Лист</span>
+            </div>
+            <p class="font-body text-body-sm text-on-surface-dark/80" data-design-text-token="body-sm">
+              Свіжообсмажена спешелті кава та відбірний чай у Києві.
+            </p>
+          </div>
+
+          <!-- Навігація -->
+          <div class="flex flex-col gap-gutter-sm">
+            <h3 class="font-title text-title-md text-on-surface-dark mb-gutter-xs" data-design-text-token="title-md">Навігація</h3>
+            <ul class="flex flex-col gap-gutter-sm font-body text-body-sm text-on-surface-dark/80">
+              <li><a href="../home/Home.html" class="hover:text-on-surface-dark transition-colors duration-state-change" data-design-text-token="body-sm">Головна</a></li>
+              <li><a href="../catalog/Catalog.html" class="hover:text-on-surface-dark transition-colors duration-state-change" data-design-text-token="body-sm">Каталог</a></li>
+              <li><a href="../cart/Cart.html" class="hover:text-on-surface-dark transition-colors duration-state-change" data-design-text-token="body-sm">Кошик</a></li>
+              <li><a href="#contacts" class="hover:text-on-surface-dark transition-colors duration-state-change" data-design-text-token="body-sm">Контакти</a></li>
+            </ul>
+          </div>
+
+          <!-- Контакти -->
+          <div class="flex flex-col gap-gutter-sm">
+            <h3 class="font-title text-title-md text-on-surface-dark mb-gutter-xs" data-design-text-token="title-md">Контакти</h3>
+            <ul class="flex flex-col gap-gutter-sm font-body text-body-sm text-on-surface-dark/80">
+              <li data-design-text-token="body-sm">вул. Хрещатик, 1, Київ</li>
+              <li><a href="tel:+380671234567" class="hover:text-on-surface-dark transition-colors duration-state-change tabular-nums" data-design-text-token="body-sm">+380 67 123 45 67</a></li>
+              <li><a href="mailto:hello@zerno-lyst.ua" class="hover:text-on-surface-dark transition-colors duration-state-change" data-design-text-token="body-sm">hello@zerno-lyst.ua</a></li>
+            </ul>
+          </div>
+
+          <!-- Графік -->
+          <div class="flex flex-col gap-gutter-sm">
+            <h3 class="font-title text-title-md text-on-surface-dark mb-gutter-xs" data-design-text-token="title-md">Графік</h3>
+            <ul class="flex flex-col gap-gutter-sm font-body text-body-sm text-on-surface-dark/80 tabular-nums">
+              <li data-design-text-token="body-sm">Пн–Пт 9:00–20:00</li>
+              <li data-design-text-token="body-sm">Сб–Нд 10:00–18:00</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="pt-gutter-lg flex items-center justify-between">
+          <p class="font-body text-body-sm text-on-surface-dark/70" data-design-text-token="body-sm">© 2026 Зерно &amp; Лист</p>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+
+</body></html>
