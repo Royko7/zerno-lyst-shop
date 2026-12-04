@@ -63,6 +63,8 @@ require __DIR__ . '/includes/bootstrap.php';
 | `order_last(): ?array` | останнє замовлення з сесії або `null` | для `order-success.php` |
 | `contact_handle(?array $post): array` | `['errors' => […], 'old' => […], 'success' => bool]` | див. розділ 5 |
 | `not_found(): never` | — | ставить код 404, підключає `404.php`, `exit` |
+| `flash_set(string $key, string $message): void` | — | одноразове повідомлення в сесії (для PRG) |
+| `flash_take(string $key): ?string` | повідомлення або `null` | читає і **видаляє**; `partials/flash.php` показує його |
 
 Виклик на сторінці (приклад для checkout):
 

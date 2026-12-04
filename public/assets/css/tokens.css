@@ -1,0 +1,86 @@
+/* ==========================================================================
+   Дизайн-токени «Зерно & Лист»
+   Джерело: design/DESIGN-SYSTEM.md (експорт Google Stitch).
+   Назви повторюють дизайн-систему, щоб макет і код читались однаково.
+   Тут лише змінні: жодного селектора, крім :root.
+   ========================================================================== */
+
+:root {
+  /* --- Кольори ---------------------------------------------------------- */
+  --color-background: #f7f1e8;
+  --color-on-background: #2b1d14;
+  --color-surface: #ffffff;
+  --color-on-surface: #2b1d14;
+  --color-on-surface-muted: #7a6a5d;
+  --color-surface-container: #f7f1e8;
+  --color-surface-dark: #2b1d14;
+  --color-on-surface-dark: #f7f1e8;
+  --color-primary: #b8692e;
+  --color-on-primary: #131313; /* темний текст на карамелі: контраст ≈ 4.5:1, білий гірший */
+  --color-primary-hover: #924b11;
+  --color-secondary: #5c7a4a;
+  --color-on-secondary: #ffffff;
+  --color-error: #c0392b;
+  --color-on-error: #ffffff;
+  --color-outline: #e6dccf;
+  --color-outline-strong: #7a6a5d;
+
+  /* Похідні: фони алертів і плейсхолдер (у Stitch — Tailwind-відтінки тих самих кольорів) */
+  --color-error-container: #fbeceb;
+  --color-secondary-container: #eef3ea;
+  --color-placeholder: #a89a8e;
+
+  /* --- Шрифти ----------------------------------------------------------- */
+  --font-display: "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  /* Типографічна шкала: розмір / міжрядковий / трекінг.
+     Насиченість задає клас, бо Playfair 600/700, Inter 400/600. */
+  --text-display-lg: 56px;            --leading-display-lg: 64px;            --tracking-display-lg: -0.5px;
+  --text-display-lg-mobile: 32px;     --leading-display-lg-mobile: 38px;     --tracking-display-lg-mobile: -0.25px;
+  --text-headline-lg: 36px;           --leading-headline-lg: 44px;           --tracking-headline-lg: -0.25px;
+  --text-headline-lg-mobile: 28px;    --leading-headline-lg-mobile: 34px;
+  --text-headline-md: 28px;           --leading-headline-md: 36px;
+  --text-title-lg: 20px;              --leading-title-lg: 28px;
+  --text-title-md: 18px;              --leading-title-md: 24px;
+  --text-body-lg: 18px;               --leading-body-lg: 28px;
+  --text-body-md: 16px;               --leading-body-md: 24px;
+  --text-body-sm: 14px;               --leading-body-sm: 20px;
+  --text-label-lg: 14px;              --leading-label-lg: 20px;              --tracking-label-lg: 0.1px;
+  --text-label-sm: 12px;              --leading-label-sm: 16px;              --tracking-label-sm: 0.2px;
+
+  /* --- Відступи: шкала 8px ---------------------------------------------- */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-section: 64px;
+  --space-section-lg: 80px;
+
+  /* Поля контейнера: mobile-first, перевизначаються в base.css на брейкпоінтах */
+  --page-margin: 16px;
+  --container-max: 1280px;
+
+  /* --- Радіуси ---------------------------------------------------------- */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-full: 9999px;
+
+  /* --- Глибина: лише мʼяка тінь і рамка --------------------------------- */
+  --shadow-soft: 0 4px 20px rgba(43, 29, 20, 0.05);
+  --border-hairline: 1px solid var(--color-outline);
+
+  /* --- Рух -------------------------------------------------------------- */
+  --duration-state: 150ms;
+  --duration-enter: 200ms;
+  --ease-out: ease-out;
+
+  /* --- Фокус ------------------------------------------------------------ */
+  --focus-ring: 2px solid var(--color-primary);
+  --focus-offset: 2px;
+
+  /* Висота шапки: потрібна для scroll-margin якорів і sticky-зсувів */
+  --header-height: 80px;
+}

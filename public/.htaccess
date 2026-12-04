@@ -1,0 +1,27 @@
+# Apache-налаштування для звичайного PHP-хостингу (InfinityFree / Byet.host).
+#
+# Розраховано на сайт у КОРЕНІ домену (вміст public/ → htdocs/).
+# Якщо сайт покласти в підтеку, змінити два місця: шлях в ErrorDocument
+# і початок шаблону ^/ у RedirectMatch.
+#
+# Навмисно без php_flag / php_value: на хостингах, де PHP працює через CGI/FPM,
+# вони дають 500 на весь сайт. Режим помилок вмикає includes/bootstrap.php за хостом.
+
+Options -Indexes
+DirectoryIndex index.php
+ErrorDocument 404 /404.php
+
+# Службові теки: 404, а не 403, — 403 підтвердив би, що тека існує.
+# mod_alias є на будь-якому Apache і не залежить від RewriteEngine. (?i) — бо /LIB/ на
+# нечутливій до регістру ФС (macOS, деякі хостинги) знайшов би справжню теку lib/.
+# Другий рубіж — `defined('APP_BOOT') || exit;` на початку кожного такого файлу.
+RedirectMatch 404 (?i)^/(includes|lib|data|partials)(/|$)
+
+# Службові файли, якщо випадково потраплять на хостинг (скрипти, нотатки, логи, бекапи).
+RedirectMatch 404 (?i)\.(sh|md|log|bak|ini)$
+
+# Ті самі заголовки, що ставить bootstrap для PHP, — тепер і для статичних файлів.
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>

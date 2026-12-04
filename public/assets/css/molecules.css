@@ -1,0 +1,113 @@
+/* ==========================================================================
+   Молекули: кілька атомів, що працюють разом.
+   Поле форми, алерт, хлібні крихти. Картка товару, степпер і рядок кошика
+   тісно звʼязані зі своїми блоками, тому лежать поруч з ними в organisms.css.
+   ========================================================================== */
+
+/* --- Поле форми: label + input + текст помилки --------------------------- */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field__label {
+  font-weight: 600;
+  font-size: var(--text-label-lg);
+  line-height: var(--leading-label-lg);
+  color: var(--color-on-surface);
+}
+
+/* Зірочка обовʼязкового поля: для скрінрідера є aria-required на input */
+.field__required {
+  color: var(--color-on-surface);
+}
+
+.field__error {
+  color: var(--color-error);
+  font-size: var(--text-body-sm);
+  line-height: var(--leading-body-sm);
+}
+
+.field__hint {
+  color: var(--color-on-surface-muted);
+  font-size: var(--text-body-sm);
+  line-height: var(--leading-body-sm);
+}
+
+/* Два поля в ряд (телефон + email) з 768px; на мобільному — одне під одним */
+.field-row {
+  display: grid;
+  gap: var(--space-lg);
+}
+
+@media (min-width: 768px) {
+  .field-row {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-md);
+  }
+}
+
+/* --- Алерт: загальна помилка форми або успіх ----------------------------- */
+.alert {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-sm);
+  padding: 12px var(--space-md);
+  border: 1px solid;
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  font-size: var(--text-body-sm);
+  line-height: var(--leading-body-sm);
+}
+
+.alert--error {
+  border-color: var(--color-error);
+  background: var(--color-error-container);
+  color: var(--color-error);
+}
+
+.alert--success {
+  border-color: var(--color-secondary);
+  background: var(--color-secondary-container);
+  color: var(--color-secondary);
+}
+
+/* Нейтральна інформація: «Оплата при отриманні» */
+.alert--info {
+  border-color: var(--color-outline);
+  background: var(--color-surface-container);
+  color: var(--color-on-surface);
+  font-weight: 400;
+}
+
+/* --- Хлібні крихти ------------------------------------------------------- */
+.breadcrumbs__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  font-size: var(--text-body-sm);
+  line-height: var(--leading-body-sm);
+}
+
+.breadcrumbs__item {
+  display: inline-flex;
+  gap: var(--space-xs);
+  color: var(--color-on-surface);
+}
+
+/* Розділювач малює CSS, тому скрінрідер не читає «скісна риска» */
+.breadcrumbs__item + .breadcrumbs__item::before {
+  content: "/";
+  color: var(--color-on-surface-muted);
+}
+
+.breadcrumbs__link {
+  color: var(--color-on-surface-muted);
+}
+
+.breadcrumbs__link:hover {
+  color: var(--color-on-surface);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
