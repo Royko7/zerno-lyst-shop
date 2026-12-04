@@ -35,7 +35,8 @@ require __DIR__ . '/partials/header.php';
   </div>
 
   <div class="product-grid">
-<?php foreach ($products as $product): ?>
+<?php foreach (array_values($products) as $cardIndex => $product): ?>
+<?php $imageLoading = $cardIndex < 4 ? 'eager' : 'lazy'; // перший ряд — на першому екрані ?>
 <?php require __DIR__ . '/partials/product-card.php'; ?>
 <?php endforeach; ?>
   </div>

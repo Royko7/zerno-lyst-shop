@@ -13,7 +13,15 @@ export function initMenu() {
     toggle.setAttribute('aria-label', open ? 'Закрити меню' : 'Відкрити меню');
   };
 
-  toggle.addEventListener('click', () => setMenu(toggle.getAttribute('aria-expanded') !== 'true'));
+  toggle.addEventListener('click', (event) => {
+    const open = toggle.getAttribute('aria-expanded') !== 'true';
+    setMenu(open);
+    // На мобільному панель стоїть під кнопкою лише візуально (CSS order: 3), а в HTML <nav>
+    // іде раніше за кнопку, тож Tab з кнопки перестрибнув би посилання меню.
+    // Тому з клавіатури (Enter/Space дають click з detail 0) фокус іде на перший пункт.
+    // Після миші чи дотику не переносимо: Chrome тоді малює кільце фокуса, і це шум.
+    if (open && event.detail === 0) header.querySelector('.nav__link')?.focus();
+  });
 
   // Esc закриває меню і повертає фокус на кнопку, щоб клавіатура не загубилась
   document.addEventListener('keydown', (event) => {

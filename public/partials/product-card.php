@@ -11,10 +11,12 @@ defined('APP_BOOT') || exit;
 
 $productUrl = 'product.php?id=' . $product['id'];
 $cardId     = 'product-' . $product['id'];
+// Сторінка може попросити eager для карток першого екрана; за замовчуванням — lazy
+$loading    = ($imageLoading ?? 'lazy') === 'eager' ? 'eager' : 'lazy';
 ?>
 <article class="product-card" id="<?= $cardId ?>" aria-labelledby="<?= $cardId ?>-title">
   <a class="product-card__media" href="<?= e($productUrl) ?>" tabindex="-1" aria-hidden="true">
-    <img class="product-card__image" src="<?= e(asset($product['image'])) ?>" alt="" width="800" height="800" loading="lazy" decoding="async">
+    <img class="product-card__image" src="<?= e(asset($product['image'])) ?>" alt="<?= e($product['name']) ?>" width="800" height="800" loading="<?= $loading ?>" decoding="async">
   </a>
   <span class="badge badge--<?= e($product['category']) ?> product-card__badge"><?= e($product['category_label']) ?></span>
 
@@ -36,7 +38,10 @@ $cardId     = 'product-' . $product['id'];
         <input type="hidden" name="action" value="add">
         <input type="hidden" name="id" value="<?= (int) $product['id'] ?>">
         <input type="hidden" name="return" value="<?= e(($currentUrl ?? 'catalog.php') . '#' . $cardId) ?>">
-        <button class="button button--primary button--compact button--block" type="submit" data-product-id="<?= (int) $product['id'] ?>" data-product-name="<?= e($product['name']) ?>" aria-describedby="<?= $cardId ?>-title">
+        <?php /* Видимо «В кошик»: «Додати в кошик» на 1280+ розпирає ряд із двох кнопок за межі
+                 картки. Повна назва з ТЗ — в aria-label; він містить видимий текст (WCAG 2.5.3),
+                 тож голосова команда «натисни В кошик» теж спрацює. */ ?>
+        <button class="button button--primary button--compact button--block" type="submit" data-product-id="<?= (int) $product['id'] ?>" data-product-name="<?= e($product['name']) ?>" aria-label="Додати в кошик: <?= e($product['name']) ?>">
           <svg class="icon icon--sm" aria-hidden="true"><use href="#i-cart"/></svg>
           В кошик
         </button>
