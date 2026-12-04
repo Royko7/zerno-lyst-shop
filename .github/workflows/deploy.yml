@@ -1,0 +1,62 @@
+# Перевірки на кожен push і pull request; деплой на InfinityFree по FTP — лише з main.
+# Секрети (Settings → Secrets and variables → Actions): FTP_SERVER, FTP_USERNAME, FTP_PASSWORD.
+# Поки секретів нема, крок деплою пропускається, а перевірки працюють.
+name: Check & deploy
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  check-and-deploy:
+    runs-on: ubuntu-latest
+    env:
+      FTP_SERVER: ${{ secrets.FTP_SERVER }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          coverage: none
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: PHP syntax
+        run: find public tests -name '*.php' -print0 | xargs -0 -n1 php -l
+
+      - name: Validation rules (PHP)
+        run: php tests/validation-test.php
+
+      - name: Frontend tests and build
+        working-directory: frontend
+        run: |
+          npm ci
+          npm test
+          npm run build
+
+      - name: Smoke tests
+        run: |
+          php -S localhost:8040 -t public > /tmp/php-server.log 2>&1 &
+          for i in $(seq 1 20); do curl -fs -o /dev/null http://localhost:8040/ && break; sleep 0.5; done
+          bash tests/smoke.sh http://localhost:8040
+
+      - name: Deploy public/ to InfinityFree (FTP)
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && env.FTP_SERVER != ''
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          local-dir: ./public/
+          server-dir: /htdocs/
