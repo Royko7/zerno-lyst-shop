@@ -258,6 +258,11 @@
   margin-block: var(--space-sm) var(--space-lg);
 }
 
+/* Помилка API над вмістом сторінки (острівець кошика) */
+.page__alert {
+  margin-bottom: var(--space-lg);
+}
+
 .section-block {
   padding-top: var(--space-section);
 }
@@ -775,11 +780,13 @@
   transition: background-color var(--duration-state) var(--ease-out);
 }
 
-.stepper__button:hover:not(:disabled) {
+.stepper__button:hover:not(:disabled, [aria-disabled="true"]) {
   background: var(--color-surface-container);
 }
 
-.stepper__button:disabled {
+/* aria-disabled ставить React: кнопка лишається у фокусі, але не реагує (див. QtyStepper) */
+.stepper__button:disabled,
+.stepper__button[aria-disabled="true"] {
   opacity: 0.4;
   cursor: not-allowed;
 }
@@ -1095,6 +1102,70 @@ body:has(.sticky-bar) .site-footer {
   }
 }
 
+/* --- Замовлення прийнято (екран 06) ------------------------------------- */
+.order-success {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-md);
+  max-width: 560px;
+  margin: var(--space-lg) auto 0;
+  padding: var(--space-xl) var(--space-lg);
+  border: var(--border-hairline);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-soft);
+  text-align: center;
+}
+
+.order-success__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  border: 1px solid var(--color-secondary);
+  border-radius: var(--radius-full);
+  background: var(--color-secondary-container);
+  color: var(--color-secondary);
+}
+
+.order-success__mark {
+  width: 32px;
+  height: 32px;
+}
+
+.order-success__details {
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  margin-block: var(--space-sm);
+  padding: var(--space-md) var(--space-lg);
+  border: var(--border-hairline);
+  border-radius: var(--radius-md);
+  background: var(--color-background);
+  text-align: left;
+}
+
+/* Адреса довга: у рядку «Доставка» вона переноситься праворуч, а не розпирає картку */
+.order-success__details .summary__line dd {
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.order-success__details .summary__lines {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+@media (min-width: 768px) {
+  .order-success {
+    margin-top: var(--space-section);
+    padding: 48px;
+  }
+}
+
 /* --- Форми: картка, checkout, контакти ----------------------------------- */
 .card {
   padding: var(--space-lg);
@@ -1236,4 +1307,22 @@ a.contact-card__value:hover {
   .map {
     min-height: 320px;
   }
+}
+
+/* --- React-острівці ------------------------------------------------------ */
+
+/* Обгортка острівця не повинна впливати на flex шапки: її діти стають дітьми батька */
+.island-contents {
+  display: contents;
+}
+
+/* Помилка «В кошик» внизу екрана: флеш-зона зверху сторінки, а користувач може бути
+   посередині каталогу. Ставить JS (frontend/src/lib/feedback.js) */
+.toast {
+  position: fixed;
+  inset: auto var(--page-margin) calc(var(--space-md) + env(safe-area-inset-bottom));
+  z-index: 40;
+  max-width: 480px;
+  margin-inline: auto;
+  box-shadow: var(--shadow-soft);
 }

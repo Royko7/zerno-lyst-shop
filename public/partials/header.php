@@ -42,10 +42,13 @@ if (is_string($currentQuery) && $currentQuery !== '') {
 <?php require __DIR__ . '/navigation.php'; ?>
 
       <div class="site-header__actions">
-        <a class="button button--icon" href="cart.php" data-island="cart-badge" aria-label="Кошик, товарів: <?= $cartCount ?>">
-          <svg class="icon icon--lg" aria-hidden="true"><use href="#i-bag"/></svg>
-          <span class="badge badge--count" aria-hidden="true"<?= $cartCount === 0 ? ' hidden' : '' ?>><?= $cartCount ?></span>
-        </a>
+        <!-- Обгортка-острівець: React перемальовує посилання цілком, разом з aria-label -->
+        <span class="island-contents" data-island="cart-badge" data-props="<?= e(json_encode(['total_qty' => $cartCount])) ?>">
+          <a class="button button--icon" href="cart.php" aria-label="Кошик, товарів: <?= $cartCount ?>">
+            <svg class="icon icon--lg" aria-hidden="true"><use href="#i-bag"/></svg>
+            <span class="badge badge--count" aria-hidden="true"<?= $cartCount === 0 ? ' hidden' : '' ?>><?= $cartCount ?></span>
+          </a>
+        </span>
         <button class="button button--icon nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Відкрити меню">
           <svg class="icon icon--lg nav-toggle__open" aria-hidden="true"><use href="#i-menu"/></svg>
           <svg class="icon icon--lg nav-toggle__close" aria-hidden="true"><use href="#i-close"/></svg>
@@ -53,6 +56,9 @@ if (is_string($currentQuery) && $currentQuery !== '') {
       </div>
     </div>
   </header>
+
+  <!-- Сюди JS пише результат дій з кошиком; скрінрідер читає його, не перериваючи користувача -->
+  <div class="visually-hidden" id="cart-status" role="status" aria-live="polite" aria-atomic="true"></div>
 
   <main id="main" tabindex="-1">
 <?php require __DIR__ . '/flash.php'; ?>

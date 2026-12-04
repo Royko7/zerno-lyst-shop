@@ -24,7 +24,8 @@ require __DIR__ . '/partials/header.php';
   <h1 class="text-headline page__title">Каталог</h1>
 
   <div class="catalog-toolbar">
-    <nav class="chips" aria-label="Категорії товарів" data-island="catalog-filter">
+    <!-- Фільтр — звичайні посилання ?category=: URL можна скопіювати, і він працює без JS -->
+    <nav class="chips" aria-label="Категорії товарів">
 <?php foreach ($filters as $slug => $label): ?>
 <?php $isActive = $slug === $category; ?>
       <a class="chip<?= $isActive ? ' chip--active' : '' ?>" href="catalog.php<?= $slug === '' ? '' : '?category=' . e($slug) ?>"<?= $isActive ? ' aria-current="page"' : '' ?>><?= e($label) ?></a>

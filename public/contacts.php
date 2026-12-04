@@ -2,14 +2,20 @@
 declare(strict_types=1);
 require __DIR__ . '/includes/bootstrap.php';
 
-// F4: тут зʼявиться $form = contact_handle(...) від backend (B2)
-$errors    = [];
-$old       = [];
-$submitted = false;
+// Логіка форми — у backend (lib/contact.php), за PRG: успіх → flash і 303 на contacts.php,
+// наступний GET отримує success = true рівно один раз.
+$isPost    = ($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST';
+$form      = contact_handle($isPost ? $_POST : null);
+$errors    = $form['errors'];
+$old       = $form['old'];
+$submitted = $isPost && !isset($errors['form']);
 
 $fields = [
     'name'    => ['name' => 'name', 'label' => 'Імʼя', 'required' => true, 'placeholder' => 'Ваше імʼя', 'autocomplete' => 'name', 'maxlength' => 60],
-    'email'   => ['name' => 'email', 'label' => 'Email', 'type' => 'email', 'required' => true, 'placeholder' => 'name@example.com', 'autocomplete' => 'email', 'inputmode' => 'email'],
+    // type="text", а не "email": Chrome у полі email перекодовує кириличний домен у punycode
+    // (olena@пошта.укр → olena@xn--…), і таке значення проходить і JS, і FILTER_VALIDATE_EMAIL.
+    // inputmode="email" лишає мобільну клавіатуру з «@».
+    'email'   => ['name' => 'email', 'label' => 'Email', 'required' => true, 'placeholder' => 'name@example.com', 'autocomplete' => 'email', 'inputmode' => 'email', 'autocapitalize' => 'off', 'spellcheck' => 'false'],
     'message' => ['name' => 'message', 'label' => 'Повідомлення', 'required' => true, 'multiline' => true, 'placeholder' => 'Запитання щодо сортів, гуртових замовлень або доставки', 'maxlength' => 1000],
 ];
 
@@ -57,14 +63,16 @@ require __DIR__ . '/partials/header.php';
       </a>
     </div>
 
-    <form class="card form" method="post" action="contacts.php" novalidate>
+    <form class="card form" method="post" action="contacts.php" novalidate data-validate="contact">
       <h2 class="text-headline-md">Напишіть нам</h2>
-<?php if ($errors !== []): ?>
-      <div class="alert alert--error" role="alert">
-        <svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg>
-        Перевірте поля, позначені червоним
+<?php if ($form['success']): ?>
+      <!-- data-autofocus: на мобільному форма нижче мапи, і після redirect успіх був би поза екраном -->
+      <div class="alert alert--success" role="status" tabindex="-1" data-autofocus>
+        <svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>
+        <span>Дякуємо! Ваше повідомлення надіслано. Ми відповімо протягом доби.</span>
       </div>
 <?php endif; ?>
+<?php require __DIR__ . '/partials/form-alert.php'; ?>
       <?= csrf_field() ?>
 <?php foreach ($fields as $field): ?>
 <?php require __DIR__ . '/partials/form-field.php'; ?>

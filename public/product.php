@@ -61,7 +61,7 @@ require __DIR__ . '/partials/header.php';
             <svg class="icon icon--sm" aria-hidden="true"><use href="#i-plus"/></svg>
           </button>
         </div>
-        <button class="button button--primary button--lg product-detail__submit" type="submit" data-product-id="<?= (int) $product['id'] ?>">
+        <button class="button button--primary button--lg product-detail__submit" type="submit" data-product-id="<?= (int) $product['id'] ?>" data-product-name="<?= e($product['name']) ?>">
           <svg class="icon icon--sm" aria-hidden="true"><use href="#i-cart"/></svg>
           Додати в кошик
         </button>

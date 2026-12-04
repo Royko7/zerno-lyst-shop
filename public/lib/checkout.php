@@ -34,6 +34,14 @@ function checkout_handle(?array $post): array
     }
 
     $errors = validate_checkout($old);
+
+    // Валідний телефон повертаємо у формі «+380 67 123 45 67», навіть якщо помилки в інших
+    // полях; невалідний лишаємо як ввели, щоб людина бачила й виправила свій ввід.
+    $phoneE164 = isset($errors['phone']) ? null : phone_e164($old['phone']);
+    if ($phoneE164 !== null) {
+        $old['phone'] = phone_pretty($old['phone']);
+    }
+
     if ($errors !== []) {
         return ['errors' => $errors, 'old' => $old];
     }
@@ -42,7 +50,8 @@ function checkout_handle(?array $post): array
     $_SESSION['last_order'] = [
         'number'     => random_int(1000, 9999),
         'created_at' => date('Y-m-d H:i'),
-        'customer'   => $old,
+        // phone — «+380671234567» для обробки, phone_display — «+380 67 123 45 67» для показу.
+        'customer'   => ['phone' => $phoneE164, 'phone_display' => $old['phone']] + $old,
         'items'      => $cart['items'],
         'total_qty'  => $cart['total_qty'],
         'subtotal'   => $cart['subtotal'],

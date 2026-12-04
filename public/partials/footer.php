@@ -53,39 +53,5 @@ defined('APP_BOOT') || exit;
     </div>
   </footer>
 
-  <script>
-    // Мобільне меню і степпер кількості. Без JS сайт працює (меню — рядком,
-    // кількість — полем вводу); цей код лише зручність. У F3 переїде в бандл Vite.
-    (() => {
-      const toggle = document.querySelector('.nav-toggle');
-      const header = document.querySelector('.site-header');
-
-      const setMenu = (open) => {
-        header.classList.toggle('site-header--menu-open', open);
-        toggle.setAttribute('aria-expanded', String(open));
-        toggle.setAttribute('aria-label', open ? 'Закрити меню' : 'Відкрити меню');
-      };
-
-      toggle?.addEventListener('click', () => setMenu(toggle.getAttribute('aria-expanded') !== 'true'));
-
-      document.addEventListener('keydown', (event) => {
-        if (event.key === 'Escape' && toggle?.getAttribute('aria-expanded') === 'true') {
-          setMenu(false);
-          toggle.focus();
-        }
-      });
-
-      // Степпер на сторінці товару: ± змінюють число в полі, межі беруться з min/max
-      document.querySelectorAll('[data-stepper]').forEach((stepper) => {
-        const input = stepper.querySelector('input');
-        stepper.addEventListener('click', (event) => {
-          const button = event.target.closest('[data-step]');
-          if (!button) return;
-          const next = Number(input.value || 1) + Number(button.dataset.step);
-          input.value = Math.min(Number(input.max), Math.max(Number(input.min), next));
-        });
-      });
-    })();
-  </script>
 </body>
 </html>

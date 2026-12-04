@@ -2,22 +2,32 @@
 declare(strict_types=1);
 require __DIR__ . '/includes/bootstrap.php';
 
-$cart = cart_get();
-if ($cart['items'] === []) {
-    // Оформлювати нічого — назад у кошик (контракт, розділ 5)
-    header('Location: cart.php', true, 303);
-    exit;
+// Уся логіка форми — у backend (lib/checkout.php), за PRG:
+// GET → порожня форма; POST з помилками → errors + old; валідний POST → 303 на
+// order-success.php. Порожній кошик → 303 на cart.php: цю перевірку робить сам handle.
+$isPost = ($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST';
+$form   = checkout_handle($isPost ? $_POST : null);
+$errors = $form['errors'];
+$old    = $form['old'];
+// Зелена рамка «валідно» — лише після справжньої перевірки полів. Якщо впав CSRF,
+// поля не перевірялись, і позначати їх валідними було б неправдою.
+$submitted = $isPost && !isset($errors['form']);
+// Без JS у полі одразу стоїть префікс: людина дописує 9 цифр, сервер приймає «+380 671234567»
+// (backend повертає old після trim, тож порожня маска приходить як «+380» без пробілу)
+if ($old['phone'] === '' || $old['phone'] === '+380') {
+    $old['phone'] = '+380 ';
 }
 
-// F4: тут зʼявиться $form = checkout_handle(...) від backend (B2)
-$errors    = [];
-$old       = [];
-$submitted = false;
+$cart = cart_get();
 
 $fields = [
     'name'    => ['name' => 'name', 'label' => 'Імʼя та прізвище', 'required' => true, 'placeholder' => 'Олена Коваленко', 'autocomplete' => 'name', 'maxlength' => 100],
-    'phone'   => ['name' => 'phone', 'label' => 'Телефон', 'type' => 'tel', 'required' => true, 'placeholder' => '+380 67 123 45 67', 'autocomplete' => 'tel', 'inputmode' => 'tel'],
-    'email'   => ['name' => 'email', 'label' => 'Email', 'type' => 'email', 'required' => true, 'placeholder' => 'name@example.com', 'autocomplete' => 'email', 'inputmode' => 'email'],
+    // Маска «+380 » + 9 цифр (контракт §5, «Телефон — деталі»): веде JS, frontend/src/enhance/phone-mask.js
+    'phone'   => ['name' => 'phone', 'label' => 'Телефон', 'type' => 'tel', 'required' => true, 'autocomplete' => 'tel', 'inputmode' => 'tel', 'attrs' => ['data-phone-mask' => '']],
+    // type="text", а не "email": Chrome у полі email перекодовує кириличний домен у punycode
+    // (olena@пошта.укр → olena@xn--…), і таке значення проходить і JS, і FILTER_VALIDATE_EMAIL.
+    // inputmode="email" лишає мобільну клавіатуру з «@».
+    'email'   => ['name' => 'email', 'label' => 'Email', 'required' => true, 'placeholder' => 'name@example.com', 'autocomplete' => 'email', 'inputmode' => 'email', 'autocapitalize' => 'off', 'spellcheck' => 'false'],
     'address' => ['name' => 'address', 'label' => 'Адреса доставки', 'required' => true, 'placeholder' => 'Місто, відділення Нової пошти', 'autocomplete' => 'street-address'],
     'comment' => ['name' => 'comment', 'label' => 'Коментар до замовлення', 'multiline' => true, 'placeholder' => 'Помел під пуровер або побажання щодо доставки', 'maxlength' => 500],
 ];
@@ -36,14 +46,9 @@ require __DIR__ . '/partials/header.php';
   <h1 class="text-headline page__title">Оформлення замовлення</h1>
 
   <div class="checkout-layout">
-    <form class="card form" method="post" action="checkout.php" novalidate>
+    <form class="card form" method="post" action="checkout.php" novalidate data-validate="checkout">
       <h2 class="text-headline-md">Контактні дані та доставка</h2>
-<?php if ($errors !== []): ?>
-      <div class="alert alert--error" role="alert">
-        <svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg>
-        Перевірте поля, позначені червоним
-      </div>
-<?php endif; ?>
+<?php require __DIR__ . '/partials/form-alert.php'; ?>
       <?= csrf_field() ?>
 
 <?php $field = $fields['name']; require __DIR__ . '/partials/form-field.php'; ?>
@@ -61,7 +66,7 @@ require __DIR__ . '/partials/header.php';
       <button class="button button--primary button--lg button--block" type="submit">Підтвердити замовлення</button>
     </form>
 
-    <aside class="summary" aria-labelledby="summary-title" data-island="checkout-summary">
+    <aside class="summary" aria-labelledby="summary-title" data-island="checkout-summary" data-props="<?= e(json_encode($cart, JSON_UNESCAPED_UNICODE)) ?>">
       <h2 class="text-headline-md summary__title" id="summary-title">Ваше замовлення</h2>
       <ul class="summary__items" role="list">
 <?php foreach ($cart['items'] as $item): ?>

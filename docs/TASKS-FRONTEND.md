@@ -36,7 +36,7 @@
 - [x] Сторінки з розділу 1 контракту; верх кожної — `bootstrap.php`.
       Замінити тимчасову заглушку `public/index.php`. *(крім `order-success.php` — у F4, йому потрібна `order_last()` з B2)*
 - [x] Каталог: фільтр «Усі / Кава / Чай» — посилання `catalog.php?category=tea`, працює без JS.
-- [ ] Порожній кошик і `order-success.php` — за екранами `04b` і `06`. *(порожній кошик готовий; success — у F4)*
+- [x] Порожній кошик і `order-success.php` — за екранами `04b` і `06`. *(success зроблено у F4)*
 - [x] `404.php` в стилі сайту.
 - [x] Жодного дублювання шапки, футера і картки: кожна є в одному файлі.
 
@@ -56,18 +56,18 @@
 
 ## F3 — React-острівці *(після B1)*
 
-- [ ] `frontend/`: Vite + React, `build.outDir = ../public/assets/js`, фіксоване імʼя `app.js`
+- [x] `frontend/`: Vite + React, `build.outDir = ../public/assets/js`, фіксоване імʼя `app.js`
       (кеш скидає `asset()` через `?v=filemtime`), `emptyOutDir` лише для цієї теки.
-- [ ] Atomic Design у `frontend/src/components/`: `atoms/` (Button, Price, QtyStepper, Icon),
+- [x] Atomic Design у `frontend/src/components/`: `atoms/` (Button, Price, QtyStepper, Icon),
       `molecules/` (CartRow, SummaryLine), `organisms/` (CartList, CartSummary, CartBadge).
-- [ ] `src/api/cart.js`: одна функція-запит з `Accept: application/json`, `csrf_token`,
+- [x] `src/api/cart.js`: одна функція-запит з `Accept: application/json`, `csrf_token`,
       обробкою `ok: false` і мережевих помилок; після успіху — подія `cart:updated`.
-- [ ] Острівці: `cart-badge`, `cart-page`, `checkout-summary`, `add-to-cart`.
+- [x] Острівці: `cart-badge`, `cart-page`, `checkout-summary`, `add-to-cart`.
       Початковий стан — з `data-props`, без зайвого запиту при завантаженні.
-- [ ] Поки запит виконується — кнопки `disabled`, без подвійних кліків; помилка API — видиме
+- [x] Поки запит виконується — кнопки `disabled`, без подвійних кліків; помилка API — видиме
       повідомлення, стан не ламається.
-- [ ] Оновлення кошика оголошується скрінрідеру (`aria-live="polite"`).
-- [ ] `npm run build` збирає без warning; зібраний `app.js` лежить у `public/assets/js/`.
+- [x] Оновлення кошика оголошується скрінрідеру (`aria-live="polite"`).
+- [x] `npm run build` збирає без warning; зібраний `app.js` лежить у `public/assets/js/`.
 
 **Готово, коли** додавання з каталогу оновлює бейдж без перезавантаження, на сторінці кошика
 ±, видалення і суми працюють без reload і переживають F5, а з вимкненим JS усе те саме
@@ -75,10 +75,11 @@
 
 ## F4 — Стани форм *(після B2)*
 
-- [ ] Checkout і контакти: помилки під полями, загальний алерт, валідне поле з зеленою рамкою —
+- [x] Checkout і контакти: помилки під полями, загальний алерт, валідне поле з зеленою рамкою —
       як `05b`, `07b`; успіх — як `06`, `07c`. Введені значення не губляться після помилки (`old`).
-- [ ] Необовʼязково: JS-валідація на `blur`/`submit` з тими самими правилами й текстами
-      з розділу 5 контракту.
+- [x] ~~Необовʼязково~~ Обовʼязково (контракт §5, рішення оркестратора): JS-валідація на
+      `blur`/`input`/`submit` з тими самими правилами й текстами з розділу 5 контракту.
+      Звірка з `tests/validation-cases.json`: `cd frontend && npm test`.
 
 ## F5 — Фінальна перевірка
 

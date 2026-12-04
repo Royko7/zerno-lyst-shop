@@ -1,0 +1,20 @@
+{
+  "name": "zerno-lyst-frontend",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "React-острівці для PHP-магазину «Зерно & Лист». Збирається у ../public/assets/js/app.js",
+  "scripts": {
+    "dev": "vite build --watch --mode development",
+    "build": "vite build",
+    "test": "node --test tests/"
+  },
+  "dependencies": {
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "6.3.1",
+    "vite": "8.4.1"
+  }
+}

@@ -163,10 +163,14 @@ has "порожня: phone"        "$R" 'Вкажіть номер телефо�
 has "порожня: email"        "$R" 'Вкажіть email'
 has "порожня: address"      "$R" 'Вкажіть адресу доставки'
 R="$(co --data-urlencode 'name=Олена Петренко' --data-urlencode 'phone=067 123' -d email=olena@ --data-urlencode 'address=Київ, НП 5')"
-has "067 123 → формат"      "$R" 'Невірний формат телефону. Приклад: +380 67 123 45 67'
+has "067 123 → довжина"     "$R" 'Номер має містити 9 цифр після +380'
 has "olena@ → формат"       "$R" 'Невірний формат email'
 has "old: імʼя збережено"   "$R" 'value="Олена Петренко"'
 hasnt "помилки без PHP-warning" "$R" 'Warning'
+has "abcdefg → формат"      "$(co --data-urlencode 'phone=abcdefg')" 'Невірний формат телефону. Приклад: +380 67 123 45 67'
+has "044… → код оператора"  "$(co --data-urlencode 'phone=044 123 45 67')" 'Невідомий код оператора'
+has "маска +380 → порожнє"  "$(co --data-urlencode 'phone=+380 ')" 'Вкажіть номер телефону'
+has "old: валідний телефон у формі +380 67 123 45 67" "$(co --data-urlencode 'phone=0671234567' -d email=olena@)" 'value="+380 67 123 45 67"'
 R="$(c -w '\n%{http_code}' "$BASE/checkout.php" --data-urlencode 'name=Олена Петренко')"
 has "без CSRF → помилка форми" "$R" 'Сесія застаріла'
 OK_FIELDS=(--data-urlencode 'name=Дарʼя Мельник' --data-urlencode 'phone=+38 (067) 123-45-67' -d email=darya@example.com --data-urlencode 'address=Київ, відділення НП №5' --data-urlencode 'comment=Подзвоніть після 18:00')

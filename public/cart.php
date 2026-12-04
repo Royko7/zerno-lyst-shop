@@ -12,6 +12,9 @@ require __DIR__ . '/partials/header.php';
 <div class="container page">
 <?php require __DIR__ . '/partials/breadcrumbs.php'; ?>
 
+<!-- Острівець cart-page: PHP-розмітка нижче — повністю робоча версія без JS.
+     З JS React перемальовує її тими самими класами і веде ±, видалення, суми без reload. -->
+<div data-island="cart-page" data-props="<?= e(json_encode($cart, JSON_UNESCAPED_UNICODE)) ?>">
 <?php if ($isEmpty): ?>
   <section class="empty-state" aria-labelledby="empty-title">
     <span class="empty-state__art"><svg aria-hidden="true"><use href="#i-cup"/></svg></span>
@@ -22,12 +25,13 @@ require __DIR__ . '/partials/header.php';
 <?php else: ?>
   <h1 class="text-headline page__title">Кошик</h1>
 
-  <div class="cart-layout" data-island="cart-page">
+  <div class="cart-layout">
     <div class="cart-layout__main">
       <ul class="cart-list" role="list">
 <?php foreach ($cart['items'] as $item): ?>
         <li class="cart-row">
-          <img class="cart-row__image" src="<?= e(asset($item['image'])) ?>" alt="" width="80" height="80" loading="lazy" decoding="async">
+          <?php // Той самий шлях, що в JSON API: інакше React після монтування перезавантажив би фото ?>
+          <img class="cart-row__image" src="<?= e($item['image']) ?>" alt="" width="80" height="80" loading="lazy" decoding="async">
           <div class="cart-row__info">
             <h2 class="cart-row__name"><a href="product.php?id=<?= (int) $item['id'] ?>"><?= e($item['name']) ?></a></h2>
             <p class="cart-row__meta text-body-sm text-muted tabular"><?= (int) $item['weight_g'] ?>&nbsp;г · <?= e(format_price($item['price'])) ?> / шт.</p>
@@ -93,5 +97,6 @@ require __DIR__ . '/partials/header.php';
     <a class="button button--primary button--lg button--block" href="checkout.php">Оформити замовлення</a>
   </div>
 <?php endif; ?>
+</div>
 </div>
 <?php require __DIR__ . '/partials/footer.php'; ?>

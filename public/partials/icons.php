@@ -26,6 +26,8 @@ defined('APP_BOOT') || exit;
   <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
   <symbol id="i-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5v.01"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.5 2.5 4.5-5"/></symbol>
+  <!-- Заповнене коло з білою галочкою (екран 06). Окремий символ: fill="none" на i-check не перебити з CSS -->
+  <symbol id="i-check-solid" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="m7.5 12.3 3 3 6-6.6" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-cash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 7h19v11h-19z"/><circle cx="12" cy="12.5" r="2.5"/><path d="M5.5 10v.01M18.5 15v.01"/></symbol>
   <symbol id="i-cup" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 26h34v10a17 17 0 0 1-34 0z"/><path d="M46 30h3a6 6 0 0 1 0 12h-4"/><path d="M8 56h44"/><path d="M24 12c-2 3 2 5 0 8M32 10c-2 3 2 5 0 8"/></symbol>
 </svg>

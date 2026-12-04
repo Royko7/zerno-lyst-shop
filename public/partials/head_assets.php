@@ -19,6 +19,8 @@ $styles = ['tokens', 'base', 'atoms', 'molecules', 'organisms'];
   <title><?= e($title) ?></title>
   <meta name="description" content="<?= e($desc) ?>">
   <meta name="theme-color" content="#F7F1E8">
+  <!-- Токен для fetch з React: форми мають свій прихований csrf_token, а тут спільне джерело -->
+  <meta name="csrf-token" content="<?= e(csrf_token()) ?>">
   <link rel="icon" href="<?= e(asset('assets/img/favicon.svg')) ?>" type="image/svg+xml">
   <!-- Клас js ставиться до відмальовки: CSS знає, чи є JS, і не блимає бургер-меню -->
   <script>document.documentElement.classList.replace('no-js', 'js');</script>
@@ -28,3 +30,8 @@ $styles = ['tokens', 'base', 'atoms', 'molecules', 'organisms'];
 <?php foreach ($styles as $style): ?>
   <link rel="stylesheet" href="<?= e(asset("assets/css/{$style}.css")) ?>">
 <?php endforeach; ?>
+<?php if (is_file(__DIR__ . '/../assets/js/app.js')): ?>
+  <!-- React-острівці (збірка Vite з frontend/). type="module" вантажиться паралельно і
+       виконується після розбору HTML, тож сторінку не блокує. Без нього сайт працює формами. -->
+  <script type="module" src="<?= e(asset('assets/js/app.js')) ?>"></script>
+<?php endif; ?>

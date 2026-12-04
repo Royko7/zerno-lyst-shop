@@ -111,3 +111,9 @@
   text-decoration: underline;
   text-underline-offset: 3px;
 }
+
+/* Алерт отримує фокус програмно (data-autofocus), щоб його було видно й прочитано.
+   Це не елемент керування, тож рамка фокуса тут лише заважала б */
+.alert[tabindex="-1"]:focus {
+  outline: none;
+}

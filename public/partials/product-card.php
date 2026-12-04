@@ -36,7 +36,7 @@ $cardId     = 'product-' . $product['id'];
         <input type="hidden" name="action" value="add">
         <input type="hidden" name="id" value="<?= (int) $product['id'] ?>">
         <input type="hidden" name="return" value="<?= e(($currentUrl ?? 'catalog.php') . '#' . $cardId) ?>">
-        <button class="button button--primary button--compact button--block" type="submit" data-product-id="<?= (int) $product['id'] ?>" aria-describedby="<?= $cardId ?>-title">
+        <button class="button button--primary button--compact button--block" type="submit" data-product-id="<?= (int) $product['id'] ?>" data-product-name="<?= e($product['name']) ?>" aria-describedby="<?= $cardId ?>-title">
           <svg class="icon icon--sm" aria-hidden="true"><use href="#i-cart"/></svg>
           В кошик
         </button>

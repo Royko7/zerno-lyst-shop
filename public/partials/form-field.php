@@ -3,7 +3,8 @@
  * Поле форми: label + input/textarea + текст помилки, повʼязані aria-атрибутами.
  * Очікує:
  *   $field  = ['name', 'label', 'type' => 'text', 'required' => false, 'placeholder',
- *              'autocomplete', 'inputmode', 'multiline' => false, 'hint']
+ *              'autocomplete', 'inputmode', 'multiline' => false, 'hint',
+ *              'attrs' => [додаткові атрибути, напр. 'data-phone-mask' => '']]
  *   $errors = [name => повідомлення], $old = [name => введене значення]
  *   $submitted — форму вже надсилали (тоді валідні поля отримують зелену рамку, як на 05b)
  */
@@ -36,7 +37,9 @@ $attrs = [
     'autocomplete' => $field['autocomplete'] ?? null,
     'inputmode'    => $field['inputmode'] ?? null,
     'maxlength'    => $field['maxlength'] ?? null,
-];
+    'autocapitalize' => $field['autocapitalize'] ?? null,
+    'spellcheck'   => $field['spellcheck'] ?? null,
+] + ($field['attrs'] ?? []);
 if ($required) {
     $attrs['aria-required'] = 'true';
 }
